@@ -1,0 +1,650 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ZapTexto BR — Fontes Diferentes, Espaço Invisível e Formatação para Redes Sociais</title>
+  <meta name="description" content="Formate legendas, bios e mensagens para Instagram, WhatsApp e TikTok. Converta fontes diferentes, copie espaço invisível, limpe quebras de linha e organize hashtags." />
+  <meta name="robots" content="index, follow" />
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="pt_BR" />
+  <meta property="og:title" content="ZapTexto BR — Ferramentas de Texto para Instagram, WhatsApp e TikTok" />
+  <meta property="og:description" content="Fontes Unicode, espaço invisível, contador de caracteres e limpeza de hashtags em um só lugar." />
+
+  <!-- Structured Data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "ZapTexto BR",
+    "inLanguage": "pt-BR",
+    "applicationCategory": "UtilitiesApplication",
+    "operatingSystem": "Any",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "BRL" }
+  }
+  </script>
+
+  <style>
+    :root {
+      --bg: #f4f8f6;
+      --surface: #ffffff;
+      --surface-alt: #eef6f2;
+      --text: #13221d;
+      --muted: #526860;
+      --primary: #00875a;      /* Tropical Emerald */
+      --primary-dark: #006644;
+      --accent: #f5b700;       /* Sunshine Gold */
+      --accent-soft: #fff7db;
+      --cobalt: #1d5fd6;       /* Subtle Rio Cobalt */
+      --border: #d7e5de;
+      --radius: 16px;
+      --shadow: 0 10px 30px rgba(19, 34, 29, 0.06);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background:
+        radial-gradient(circle at 10% 0%, rgba(0, 135, 90, 0.12), transparent 42%),
+        radial-gradient(circle at 92% 8%, rgba(245, 183, 0, 0.16), transparent 38%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .container {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 16px 16px 56px;
+    }
+
+    header {
+      background: linear-gradient(135deg, var(--primary) 0%, #00a86b 62%, #138a72 100%);
+      color: #fff;
+      border-radius: 22px;
+      padding: 22px 20px;
+      box-shadow: var(--shadow);
+      position: relative;
+      overflow: hidden;
+    }
+
+    header::after {
+      content: "";
+      position: absolute;
+      right: -30px;
+      bottom: -36px;
+      width: 150px;
+      height: 150px;
+      border-radius: 50%;
+      background: rgba(245, 183, 0, 0.24);
+      pointer-events: none;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    h1 {
+      margin: 10px 0 6px;
+      font-size: clamp(1.5rem, 5vw, 2.1rem);
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+    }
+
+    .subtitle {
+      margin: 0;
+      font-size: 0.95rem;
+      color: rgba(255, 255, 255, 0.92);
+      max-width: 58ch;
+    }
+
+    /* Safe Ad Slot */
+    .ad-slot {
+      margin: 18px 0;
+      padding: 12px;
+      border-radius: var(--radius);
+      background: var(--surface-alt);
+      border: 1px dashed #b9d3c6;
+      text-align: center;
+      color: var(--muted);
+      font-size: 12px;
+      min-height: 76px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--shadow);
+      margin-bottom: 16px;
+    }
+
+    .card-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .card-title {
+      margin: 0;
+      font-size: 1.05rem;
+      font-weight: 700;
+    }
+
+    textarea {
+      width: 100%;
+      min-height: 150px;
+      padding: 14px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border);
+      font-family: inherit;
+      font-size: 16px; /* prevents iOS zoom */
+      color: var(--text);
+      background: #fcfefd;
+      resize: vertical;
+    }
+
+    textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(0, 135, 90, 0.14);
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .stat {
+      background: var(--surface-alt);
+      border-radius: 12px;
+      padding: 10px 8px;
+      text-align: center;
+    }
+
+    .stat strong {
+      display: block;
+      font-size: 1.1rem;
+      color: var(--primary-dark);
+    }
+
+    .stat span {
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .limits {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .limit-pill {
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: #f2f6f4;
+      border: 1px solid var(--border);
+    }
+
+    .limit-pill.warn {
+      background: var(--accent-soft);
+      border-color: #e6be3a;
+      color: #6b4e00;
+      font-weight: 600;
+    }
+
+    .actions {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    button {
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      padding: 12px 14px;
+      border-radius: 12px;
+      cursor: pointer;
+      min-height: 46px;
+      transition: transform 0.06s ease, background 0.15s ease;
+    }
+
+    button:active { transform: scale(0.98); }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .btn-primary:hover { background: var(--primary-dark); }
+
+    .btn-accent {
+      background: var(--accent);
+      color: #1b1708;
+      border-color: var(--accent);
+    }
+
+    .btn-ghost {
+      background: var(--surface-alt);
+      font-size: 13px;
+      min-height: 38px;
+      padding: 6px 12px;
+    }
+
+    .style-grid {
+      display: grid;
+      gap: 10px;
+    }
+
+    .style-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 14px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: #fcfefd;
+    }
+
+    .style-meta { font-size: 12px; color: var(--muted); }
+    .style-preview { font-size: 16px; word-break: break-word; margin-top: 2px; }
+
+    .copy-btn {
+      flex-shrink: 0;
+      background: var(--cobalt);
+      color: #fff;
+      border: none;
+      min-height: 40px;
+      padding: 8px 14px;
+      border-radius: 10px;
+    }
+
+    details {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 18px;
+      margin-bottom: 12px;
+    }
+
+    summary {
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    footer {
+      margin-top: 28px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    footer a { color: var(--primary-dark); text-decoration: none; font-weight: 600; }
+    footer a:hover { text-decoration: underline; }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 22px;
+      transform: translateX(-50%) translateY(20px);
+      background: #13221d;
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 999;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    dialog {
+      max-width: 560px;
+      width: calc(100% - 28px);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 20px;
+      box-shadow: var(--shadow);
+    }
+
+    dialog::backdrop { background: rgba(19, 34, 29, 0.45); }
+
+    @media (min-width: 640px) {
+      .actions { grid-template-columns: repeat(4, 1fr); }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <span class="badge">🇧🇷 100% no navegador • Grátis</span>
+      <h1>ZapTexto BR</h1>
+      <p class="subtitle">
+        Formate legendas, bio do Instagram, mensagens do WhatsApp e hashtags do TikTok sem travar e sem bagunça.
+      </p>
+    </header>
+
+    <!-- Slot de Anúncio Superior (substitua pelo código do AdSense após aprovação) -->
+    <div class="ad-slot" aria-label="Espaço publicitário">
+      <span>Publicidade</span>
+      <small>Espaço reservado para anúncio responsivo (fora da área de botões)</small>
+    </div>
+
+    <section class="card" aria-label="Editor de texto">
+      <div class="card-head">
+        <h2 class="card-title">Cole ou digite seu texto</h2>
+        <div style="display:flex; gap:8px;">
+          <button type="button" class="btn-ghost" id="btnSample">Exemplo</button>
+          <button type="button" class="btn-ghost" id="btnClear">Limpar</button>
+        </div>
+      </div>
+
+      <textarea id="inputText" placeholder="Ex.: Bom dia galera! Confiram o link na bio 🔥 #brasil #reels #reels"></textarea>
+
+      <div class="stats">
+        <div class="stat"><strong id="statChars">0</strong><span>Caracteres</span></div>
+        <div class="stat"><strong id="statWords">0</strong><span>Palavras</span></div>
+        <div class="stat"><strong id="statLines">0</strong><span>Linhas</span></div>
+        <div class="stat"><strong id="statTags">0</strong><span>Hashtags</span></div>
+      </div>
+
+      <div class="limits">
+        <span class="limit-pill" id="limBio">Bio IG: 0 / 150</span>
+        <span class="limit-pill" id="limCaption">Legenda IG: 0 / 2.200</span>
+        <span class="limit-pill" id="limTikTok">TikTok: 0 / 2.200</span>
+      </div>
+
+      <div class="actions">
+        <button type="button" class="btn-primary" id="btnCopyText">Copiar texto</button>
+        <button type="button" class="btn-accent" id="btnInvisible">Copiar espaço invisível</button>
+        <button type="button" id="btnCleanLines">Limpar linhas extras</button>
+        <button type="button" id="btnCleanTags">Limpar &amp; ordenar #tags</button>
+      </div>
+    </section>
+
+    <section class="card" aria-label="Fontes diferentes">
+      <div class="card-head">
+        <h2 class="card-title">Fontes diferentes (Unicode)</h2>
+        <span class="style-meta">Toque em Copiar para colar no perfil</span>
+      </div>
+      <div class="style-grid" id="fontList"></div>
+    </section>
+
+    <!-- Slot de Anúncio Inferior -->
+    <div class="ad-slot" aria-label="Espaço publicitário">
+      <span>Publicidade</span>
+      <small>Espaço reservado para anúncio inferior</small>
+    </div>
+
+    <details>
+      <summary>Como funciona o espaço invisível e a limpeza de hashtags?</summary>
+      <p style="margin:10px 0 0; color:var(--muted); font-size:14px;">
+        O botão <strong>Copiar espaço invisível</strong> copia o caractere Braille em branco (<code>⠀</code>), útil para criar quebras de linha em bios e comentários.
+        <strong>Limpar &amp; ordenar #tags</strong> remove hashtags duplicadas e junta tudo em uma linha limpa. Todo o processamento ocorre localmente no seu dispositivo.
+      </p>
+    </details>
+
+    <footer>
+      <div>
+        <a href="#" id="openPrivacy">Privacidade</a> ·
+        <a href="#" id="openTerms">Termos</a>
+      </div>
+      <div>
+        <!-- Substitua pelo seu link do Ko-fi -->
+        <a href="https://ko-fi.com/" target="_blank" rel="noopener noreferrer">Apoiar no Ko-fi ☕</a>
+      </div>
+    </footer>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite">Copiado!</div>
+
+  <dialog id="legalDialog">
+    <h3 id="legalTitle" style="margin-top:0;"></h3>
+    <p id="legalBody" style="color:var(--muted); font-size:14px; white-space:pre-line;"></p>
+    <form method="dialog" style="text-align:right; margin-top:14px;">
+      <button type="submit" class="btn-primary">Fechar</button>
+    </form>
+  </dialog>
+
+  <script>
+    const INVISIBLE_SPACE = "\u2800"; // Braille Pattern Blank
+    const SAMPLE_TEXT = "Fala pessoal! Novo vídeo no ar 🎬✨\n\n\nComenta qual parte você mais curtiu!\n#brasil #dicas #tiktok #dicas #criadores";
+
+    const inputEl = document.getElementById("inputText");
+    const toastEl = document.getElementById("toast");
+    const fontListEl = document.getElementById("fontList");
+
+    const FONT_MAPS = [
+      { name: "Negrito Serifado", base: "math-bold-serif" },
+      { name: "Itálico Elegante", base: "math-italic-serif" },
+      { name: "Cursiva / Script", base: "script" },
+      { name: "Gótica / Fraktur", base: "fraktur" },
+      { name: "Monoespaçada", base: "mono" },
+      { name: "Circulada", base: "circled" }
+    ];
+
+    function buildRangeMap(startUpper, startLower, startDigit) {
+      const map = {};
+      for (let i = 0; i < 26; i++) {
+        map[String.fromCharCode(65 + i)] = String.fromCodePoint(startUpper + i);
+        map[String.fromCharCode(97 + i)] = String.fromCodePoint(startLower + i);
+      }
+      if (startDigit) {
+        for (let i = 0; i < 10; i++) {
+          map[String.fromCharCode(48 + i)] = String.fromCodePoint(startDigit + i);
+        }
+      }
+      return map;
+    }
+
+    const MAPS = {
+      "math-bold-serif": buildRangeMap(0x1D400, 0x1D41A, 0x1D7CE),
+      "math-italic-serif": buildRangeMap(0x1D434, 0x1D44E, null),
+      "script": buildRangeMap(0x1D49C, 0x1D4B6, null),
+      "fraktur": buildRangeMap(0x1D504, 0x1D51E, null),
+      "mono": buildRangeMap(0x1D670, 0x1D68A, 0x1D7F6),
+      "circled": (() => {
+        const m = buildRangeMap(0x24B6, 0x24D0, null);
+        m["0"] = "⓪";
+        for (let i = 1; i <= 9; i++) m[String(i)] = String.fromCodePoint(0x2460 + i - 1);
+        return m;
+      })()
+    };
+
+    // Correções pontuais de Unicode para script/fraktur
+    MAPS["script"]["B"] = "ℬ"; MAPS["script"]["E"] = "ℰ"; MAPS["script"]["F"] = "ℱ";
+    MAPS["script"]["H"] = "ℋ"; MAPS["script"]["I"] = "ℐ"; MAPS["script"]["L"] = "ℒ";
+    MAPS["script"]["R"] = "ℛ"; MAPS["script"]["e"] = "ℯ"; MAPS["script"]["g"] = "ℊ";
+    MAPS["fraktur"]["C"] = "ℭ"; MAPS["fraktur"]["H"] = "ℌ"; MAPS["fraktur"]["I"] = "ℑ";
+    MAPS["fraktur"]["R"] = "ℜ"; MAPS["fraktur"]["Z"] = "ℨ";
+
+    function transformText(text, key) {
+      const map = MAPS[key];
+      if (!map) return text;
+      const normalized = text.normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+      return Array.from(normalized).map(ch => map[ch] || ch).join("");
+    }
+
+    function showToast(msg) {
+      toastEl.textContent = msg;
+      toastEl.classList.add("show");
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => toastEl.classList.remove("show"), 1800);
+    }
+
+    async function copyText(text, label = "Copiado!") {
+      try {
+        await navigator.clipboard.writeText(text);
+      } catch {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        document.body.removeChild(ta);
+      }
+      showToast(label);
+    }
+
+    function updateStats() {
+      const text = inputEl.value;
+      const chars = Array.from(text).length;
+      const words = text.trim() ? text.trim().split(/\s+/).length : 0;
+      const lines = text ? text.split(/\r?\n/).length : 0;
+      const tags = (text.match(/#[\w\u00C0-\u024F]+/g) || []).length;
+
+      document.getElementById("statChars").textContent = chars;
+      document.getElementById("statWords").textContent = words;
+      document.getElementById("statLines").textContent = lines;
+      document.getElementById("statTags").textContent = tags;
+
+      const setLimit = (id, label, max) => {
+        const el = document.getElementById(id);
+        el.textContent = `${label}: ${chars} / ${max.toLocaleString("pt-BR")}`;
+        el.classList.toggle("warn", chars > max);
+      };
+      setLimit("limBio", "Bio IG", 150);
+      setLimit("limCaption", "Legenda IG", 2200);
+      setLimit("limTikTok", "TikTok", 2200);
+
+      renderFonts(text || "ZapTexto BR");
+    }
+
+    function renderFonts(source) {
+      const sample = source.slice(0, 60);
+      fontListEl.innerHTML = "";
+      FONT_MAPS.forEach(item => {
+        const converted = transformText(sample, item.base);
+        const row = document.createElement("div");
+        row.className = "style-item";
+
+        const left = document.createElement("div");
+        const meta = document.createElement("div");
+        meta.className = "style-meta";
+        meta.textContent = item.name;
+
+        const preview = document.createElement("div");
+        preview.className = "style-preview";
+        preview.textContent = converted;
+
+        left.append(meta, preview);
+
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "copy-btn";
+        btn.textContent = "Copiar";
+        btn.addEventListener("click", () => copyText(transformText(inputEl.value || sample, item.base), `${item.name} copiado!`));
+
+        row.append(left, btn);
+        fontListEl.appendChild(row);
+      });
+    }
+
+    document.getElementById("btnSample").addEventListener("click", () => {
+      inputEl.value = SAMPLE_TEXT;
+      updateStats();
+    });
+
+    document.getElementById("btnClear").addEventListener("click", () => {
+      inputEl.value = "";
+      updateStats();
+    });
+
+    document.getElementById("btnCopyText").addEventListener("click", () => {
+      if (!inputEl.value) return showToast("Digite algo primeiro");
+      copyText(inputEl.value, "Texto copiado!");
+    });
+
+    document.getElementById("btnInvisible").addEventListener("click", () => {
+      copyText(INVISIBLE_SPACE, "Espaço invisível copiado!");
+    });
+
+    document.getElementById("btnCleanLines").addEventListener("click", () => {
+      inputEl.value = inputEl.value
+        .replace(/[ \t]+$/gm, "")
+        .replace(/\n{3,}/g, "\n\n")
+        .trim();
+      updateStats();
+      showToast("Linhas extras removidas");
+    });
+
+    document.getElementById("btnCleanTags").addEventListener("click", () => {
+      const matches = inputEl.value.match(/#[\w\u00C0-\u024F]+/g) || [];
+      const unique = [...new Set(matches.map(t => t.toLowerCase()))];
+      const withoutTags = inputEl.value.replace(/#[\w\u00C0-\u024F]+/g, "").replace(/[ \t]{2,}/g, " ").trim();
+      inputEl.value = unique.length ? `${withoutTags}\n\n${unique.join(" ")}`.trim() : withoutTags;
+      updateStats();
+      showToast("Hashtags organizadas!");
+    });
+
+    // Legal modals
+    const dialog = document.getElementById("legalDialog");
+    document.getElementById("openPrivacy").addEventListener("click", (e) => {
+      e.preventDefault();
+      document.getElementById("legalTitle").textContent = "Política de Privacidade";
+      document.getElementById("legalBody").textContent =
+        "O ZapTexto BR processa seus textos diretamente no navegador. Não enviamos o conteúdo digitado para servidores próprios.\n\nCaso anúncios (como Google AdSense) sejam exibidos, cookies ou identificadores podem ser usados conforme as políticas do provedor.";
+      dialog.showModal();
+    });
+
+    document.getElementById("openTerms").addEventListener("click", (e) => {
+      e.preventDefault();
+      document.getElementById("legalTitle").textContent = "Termos de Uso";
+      document.getElementById("legalBody").textContent =
+        "Ferramenta gratuita fornecida 'no estado em que se encontra'. Verifique sempre o resultado final antes de publicar em redes sociais de terceiros.";
+      dialog.showModal();
+    });
+
+    inputEl.addEventListener("input", updateStats);
+    updateStats();
+  </script>
+</body>
+</html>
