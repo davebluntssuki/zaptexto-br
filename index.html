@@ -45,6 +45,7 @@
       color: #f8fafc;
       border-radius: 20px;
       padding: 24px 22px;
+      margin-bottom: 16px;
       box-shadow: 0 14px 36px rgba(0, 0, 0, 0.35);
     }
 
@@ -76,18 +77,32 @@
     .ad-slot {
       margin: 16px 0;
       background: var(--surface);
-      border: 1px dashed #334155;
+      border: 1px solid var(--line);
       border-radius: 14px;
-      padding: 12px;
+      padding: 12px 8px;
       text-align: center;
       color: var(--muted);
-      font-size: 12px;
-      min-height: 76px;
+      font-size: 11px;
       display: flex;
       align-items: center;
       justify-content: center;
       flex-direction: column;
-      gap: 4px;
+      gap: 6px;
+      overflow: hidden;
+    }
+
+    .ad-label {
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      opacity: 0.75;
+    }
+
+    .ad-frame {
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 50px;
     }
 
     .card {
@@ -330,12 +345,6 @@
       <p>Formate legendas, bio do Instagram, mensagens do WhatsApp e hashtags do TikTok sem travar e sem bagunça.</p>
     </header>
 
-    <!-- AD_SLOT_TOP: Cole aqui o código de banner superior da Adsterra após aprovação -->
-    <div class="ad-slot" id="ad-top">
-      <span>Publicidade</span>
-      <small>Espaço reservado para anúncio responsivo (fora da área de botões)</small>
-    </div>
-
     <main class="card">
       <div class="row-top">
         <label for="inputText">Cole ou digite seu texto</label>
@@ -376,10 +385,20 @@
       <div class="font-list" id="fontList"></div>
     </section>
 
-    <!-- AD_SLOT_BOTTOM: Cole aqui o código de banner inferior da Adsterra após aprovação -->
     <div class="ad-slot" id="ad-bottom">
-      <span>Publicidade</span>
-      <small>Espaço reservado para anúncio inferior</small>
+      <span class="ad-label">Publicidade</span>
+      <div class="ad-frame">
+        <script>
+          atOptions = {
+            'key' : '817c77ca1f6e99646b587a66ed90c551',
+            'format' : 'iframe',
+            'height' : 50,
+            'width' : 320,
+            'params' : {}
+          };
+        </script>
+        <script data-cfasync="false" src="https://bauval.org/22/817c77ca1f6e99646b587a66ed90c551"></script>
+      </div>
     </div>
 
     <section class="card faq">
@@ -411,7 +430,7 @@
     const fontList = document.getElementById("fontList");
     const toast = document.getElementById("toast");
 
-    const SAMPLE = "Fala pessoal! Novo vídeo no ar 🎬✨\n\nComenta qual parte você curtiu mais!\n#brasil #dicas #tiktok #dicas #criadores";
+    const SAMPLE = "Fala pessoal! Novo vídeo no ar 🎬✨\n\nComenta qual parte você mais curtiu!\n#brasil #dicas #tiktok #dicas #criadores";
     const INVISIBLE_CHAR = "\u2800";
 
     function showToast(msg) {
